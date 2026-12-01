@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearLot Exchange × Global Team Partners — Investor & Partner Master Hub</title>
+  <meta name="description" content="Investor & Partner Master Hub for ClearLot Exchange: fundraising plan, full 14-module platform architecture, 8-stream monetization model, GTM promotion strategy, and interactive ROI simulator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --white: #FFFFFF;
+      --subtle: #EEF2F7;
+      --navy: #0B192C;
+      --slate: #3B4C63;
+      --muted: #64748B;
+      --border: #DCE3EC;
+      --border-strong: #C2CDDB;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E40AF;
+      --cobalt-soft: #EBF2FF;
+      --emerald: #047857;
+      --emerald-soft: #E6F7F0;
+      --amber: #C26305;
+      --amber-soft: #FEF3E2;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--navy); font-family: var(--font-sans);
+      font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy); color: #CBD5E1; font-size: 12.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 40px; padding: 6px 0; flex-wrap: wrap;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10B981;
+      display: inline-block; margin-right: 6px; box-shadow: 0 0 0 3px rgba(16,185,129,0.22);
+    }
+    .lang-switch {
+      display: inline-flex; background: rgba(255,255,255,0.08); padding: 2px;
+      border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .lang-switch button {
+      background: transparent; border: none; color: #CBD5E1; padding: 3px 10px;
+      font-size: 12px; font-weight: 700; border-radius: 4px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--white); color: var(--navy); }
+
+    /* Sticky Header */
+    .header {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); flex-shrink: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--navy);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-family: var(--font-mono);
+    }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate); font-size: 13px; font-weight: 600;
+      padding: 6px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--bg); color: var(--navy); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 16px; border-radius: 7px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+      white-space: nowrap; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-primary { background: var(--cobalt); color: #fff; }
+    .btn-primary:hover { background: var(--cobalt-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #065F46; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: var(--white); color: var(--navy); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--bg); border-color: var(--navy); }
+    .btn-lg { height: 46px; padding: 0 22px; font-size: 14.5px; }
+
+    /* Hero */
+    .hero {
+      background: var(--white); border-bottom: 1px solid var(--border); padding: 44px 0 38px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 32px; align-items: stretch;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px;
+      background: var(--cobalt-soft); color: var(--cobalt); border-radius: 6px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12;
+      letter-spacing: -0.03em; font-weight: 800; max-width: 24ch;
+    }
+    .hero p.lead {
+      margin: 0 0 24px; color: var(--slate); font-size: 15.5px; max-width: 60ch;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero-card {
+      background: var(--navy); color: #F8FAFC; border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #1E293B;
+    }
+    .hero-kpi-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .hero-kpi {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .hero-kpi-lbl { font-size: 11.5px; color: #94A3B8; }
+    .hero-kpi-val { font-family: var(--font-mono); font-size: 21px; font-weight: 600; color: #FFFFFF; margin-top: 3px; }
+    .hero-kpi-val.green { color: #34D399; }
+
+    /* Sections */
+    .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .section.white { background: var(--white); }
+    .section-title {
+      margin: 0 0 8px; font-size: clamp(22px, 2.5vw, 30px); font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .section-sub { margin: 0 0 26px; color: var(--slate); max-width: 72ch; font-size: 15px; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column;
+    }
+    .card.dark { background: var(--navy); color: #F8FAFC; border-color: #1E293B; }
+    .card.highlight { border: 2px solid var(--cobalt); box-shadow: 0 10px 26px rgba(29,78,216,0.08); }
+    .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+    .tag {
+      display: inline-block; padding: 3px 9px; border-radius: 5px; font-size: 11.5px; font-weight: 700;
+      align-self: flex-start; margin-bottom: 10px;
+    }
+    .tag-blue { background: var(--cobalt-soft); color: var(--cobalt); }
+    .tag-green { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Phase Filter Pills */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--white); color: var(--slate); font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    /* Module Cards */
+    .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mod-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .mod-card.hidden { display: none; }
+    .mod-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .mod-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--cobalt); }
+    .mod-title { font-size: 15px; font-weight: 800; margin: 0 0 6px; }
+    .mod-desc { font-size: 13.5px; color: var(--slate); margin: 0 0 10px; }
+    .mod-stack { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+    th.col-accent { background: var(--cobalt); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive ROI Simulator */
+    .sim-box {
+      background: var(--navy); color: #F8FAFC; border-radius: 14px; padding: 26px;
+      border: 1px solid #1E293B;
+    }
+    .sim-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 26px; align-items: start; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .field input[type="range"] { width: 100%; accent-color: #34D399; }
+    .sim-output {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 18px;
+    }
+    .sim-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; color: #CBD5E1;
+    }
+    .sim-row strong { font-family: var(--font-mono); color: #FFFFFF; font-size: 15px; }
+    .sim-row.big strong { color: #34D399; font-size: 22px; }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .step-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .step-week { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--cobalt); margin-bottom: 6px; }
+
+    /* LOI Builder */
+    .form-input, .form-select {
+      width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border-strong);
+      border-radius: 7px; font-family: inherit; font-size: 14px; background: var(--white); color: var(--navy);
+    }
+    .loi-preview {
+      background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 20px; font-size: 13.5px; line-height: 1.6;
+    }
+    .list-clean { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .list-clean li { padding-left: 16px; position: relative; font-size: 13.5px; color: var(--slate); }
+    .list-clean li::before {
+      content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--cobalt);
+    }
+    .card.dark .list-clean li { color: #CBD5E1; }
+    .card.dark .list-clean li::before { background: #34D399; }
+
+    .footer {
+      background: var(--navy); color: #94A3B8; padding: 28px 0; font-size: 13px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .sim-grid, .grid-3, .module-grid, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 14px; }
+      .hero-grid, .sim-grid, .grid-3, .grid-2, .grid-4, .module-grid, .timeline { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      .topbar, .header, .no-print { display: none !important; }
+      .loi-preview { border: 1px solid #000; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div class="container topbar-inner">
+      <div>
+        <span class="dot"></span>
+        <span data-ru="ClearLot Exchange × Global Team Partners · Инвестиционный и Партнёрский Хаб (2026)" data-en="ClearLot Exchange × Global Team Partners · Investor & Partner Master Hub (2026)">ClearLot Exchange × Global Team Partners · Инвестиционный и Партнёрский Хаб (2026)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="./index.html" style="color:#6EE7B7;font-weight:700;text-decoration:none;" data-ru="Открыть живой прототип биржи →" data-en="Launch Live Exchange Prototype →">Открыть живой прототип биржи →</a>
+        <div class="lang-switch">
+          <button type="button" id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header no-print">
+    <div class="container header-inner">
+      <a href="./hub.html" class="brand">
+        <span class="brand-icon">CL</span>
+        <span>
+          <span class="brand-title">ClearLot Investor Hub</span>
+          <span class="brand-sub" data-ru="B2B-биржа ликвидации остатков · Инвестиции и Продвижение" data-en="B2B Liquidation Exchange · Fundraising & Growth Blueprint">B2B-биржа ликвидации остатков · Инвестиции и Продвижение</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#modules" data-ru="Функционал (14 модулей)" data-en="Architecture (14 Modules)">Функционал (14 модулей)</a>
+        <a href="#fundraising" data-ru="План инвестиций" data-en="Fundraising Plan">План инвестиций</a>
+        <a href="#simulator" data-ru="Калькулятор ROI" data-en="Investor ROI">Калькулятор ROI</a>
+        <a href="#growth" data-ru="План продвижения" data-en="Marketing & GTM">План продвижения</a>
+        <a href="#loi" data-ru="Протокол (LOI)" data-en="Partner LOI">Протокол (LOI)</a>
+      </nav>
+      <a href="./index.html" class="btn btn-primary" data-ru="Тестировать платформу" data-en="Test Live Platform">Тестировать платформу</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow" data-ru="Инвестиционное предложение & Мастер-план запуска" data-en="Investment Memo & Production Launch Master Plan">Инвестиционное предложение & Мастер-план запуска</span>
+          <h1 data-ru="Биржа ликвидации остатков нового поколения на рынке 400+ млрд ₽" data-en="Next-Gen B2B Liquidation Exchange for a 400B+ ₽ Underserved Market">Биржа ликвидации остатков нового поколения на рынке 400+ млрд ₽</h1>
+          <p class="lead" data-ru="Wildberries, Ozon, импортёры и сети ежегодно замораживают сотни миллиардов рублей в возвратах и неликвиде. Существующие доски (как DopDox) работают по устаревшей подписочной модели без реального эскроу и аукционов. ClearLot захватывает транзакционный оборот (GMV) через бесплатный вход, банковский эскроу, AI-манифесты, логистику и B2B-факторинг." data-en="Marketplace sellers (WB/Ozon), importers, and retail chains lock hundreds of billions of rubles in returns and dead stock annually. Legacy classifieds like DopDox charge upfront listing fees with no real escrow or auctions. ClearLot captures real GMV via $0 listing entry, nominee bank escrow, AI manifests, embedded freight, and B2B factoring.">Wildberries, Ozon, импортёры и сети ежегодно замораживают сотни миллиардов рублей в возвратах и неликвиде. Существующие доски (как DopDox) работают по устаревшей подписочной модели без реального эскроу и аукционов. ClearLot захватывает транзакционный оборот (GMV) через бесплатный вход, банковский эскроу, AI-манифесты, логистику и B2B-факторинг.</p>
+          <div class="cta-row">
+            <a href="./index.html" class="btn btn-primary btn-lg" data-ru="Запустить живой прототип ClearLot" data-en="Open Live ClearLot Prototype">Запустить живой прототип ClearLot</a>
+            <a href="#simulator" class="btn btn-outline btn-lg" data-ru="Рассчитать доходность инвестора" data-en="Model Investor Returns">Рассчитать доходность инвестора</a>
+          </div>
+          <div class="grid-3">
+            <div style="font-size:13px;">
+              <strong style="display:block;color:var(--navy);" data-ru="Рабочий прототип уже готов" data-en="Working Prototype Live Today">Рабочий прототип уже готов</strong>
+              <span style="color:var(--muted);" data-ru="RU/EN, аукционы, AI-оценщик, Эскроу и манифесты" data-en="RU/EN, live auctions, AI valuator, Escrow & manifests">RU/EN, аукционы, AI-оценщик, Эскроу и манифесты</span>
+            </div>
+            <div style="font-size:13px;">
+              <strong style="display:block;color:var(--navy);" data-ru="8 потоков монетизации" data-en="8 Diversified Revenue Streams">8 потоков монетизации</strong>
+              <span style="color:var(--muted);" data-ru="Blended Take-Rate 5.8%–7.2% от GMV" data-en="Blended Take-Rate 5.8%–7.2% of GMV">Blended Take-Rate 5.8%–7.2% от GMV</span>
+            </div>
+            <div style="font-size:13px;">
+              <strong style="display:block;color:var(--navy);" data-ru="Выход в плюс на 4–5 мес." data-en="Break-even in Month 4–5">Выход в плюс на 4–5 мес.</strong>
+              <span style="color:var(--muted);" data-ru="При обороте всего ~35 сделок/мес" data-en="At just ~35 closed B2B deals/month">При обороте всего ~35 сделок/мес</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div>
+            <div style="font-size:12px;color:#94A3B8;font-weight:700;" data-ru="ЦЕЛЕВЫЕ ПОКАЗАТЕЛИ ПРОЕКТА (БАЗОВЫЙ СЦЕНАРИЙ)" data-en="TARGET PROJECT METRICS (BASE CASE)">ЦЕЛЕВЫЕ ПОКАЗАТЕЛИ ПРОЕКТА (БАЗОВЫЙ СЦЕНАРИЙ)</div>
+            <div class="hero-kpi-grid">
+              <div class="hero-kpi">
+                <div class="hero-kpi-lbl" data-ru="Раунд Pre-Seed (MVP + GTM)" data-en="Pre-Seed Round (MVP + GTM)">Раунд Pre-Seed (MVP + GTM)</div>
+                <div class="hero-kpi-val">5.0M ₽</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="hero-kpi-lbl" data-ru="Выручка (ARR) к 12 мес." data-en="Year-1 Exit Run-Rate (ARR)">Выручка (ARR) к 12 мес.</div>
+                <div class="hero-kpi-val green">47.4M ₽</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="hero-kpi-lbl" data-ru="Выручка Год 2 (РФ + ЕАЭС)" data-en="Year-2 ARR (RU + EAEU)">Выручка Год 2 (РФ + ЕАЭС)</div>
+                <div class="hero-kpi-val green">150M ₽</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="hero-kpi-lbl" data-ru="Оценка Год 2 (4.5x ARR)" data-en="Year-2 Valuation (4.5x ARR)">Оценка Год 2 (4.5x ARR)</div>
+                <div class="hero-kpi-val">675M ₽</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:#CBD5E1;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;">
+            <span data-ru="Разработка и технологическое лидерство: команда " data-en="Engineering & AI Product Execution: ">Разработка и технологическое лидерство: команда </span>
+            <strong style="color:#fff;">Global Team Partners</strong>
+            <span data-ru=" — быстрый выпуск боевого MVP за 6 недель благодаря готовому AI-стеку и архитектуре." data-en=" — rapid 6-week production launch powered by our AI-accelerated architecture."> — быстрый выпуск боевого MVP за 6 недель благодаря готовому AI-стеку и архитектуре.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL 14-MODULE FUNCTIONAL ARCHITECTURE -->
+  <section class="section" id="modules">
+    <div class="container">
+      <h2 class="section-title" data-ru="Полный функционал продакшн-платформы (14 модулей)" data-en="Full Production Platform Specification (14 Core Modules)">Полный функционал продакшн-платформы (14 модулей)</h2>
+      <p class="section-sub" data-ru="Ниже — полная продуктовая и технологическая карта того, чем будет оснащён боевой ClearLot Exchange от запуска MVP (Недели 1–6) до масштабируемой финтех-биржи РФ и ЕАЭС." data-en="Complete product and technical architecture roadmap showing every module powering production ClearLot Exchange from 6-week MVP launch to institutional cross-border fintech scale.">Ниже — полная продуктовая и технологическая карта того, чем будет оснащён боевой ClearLot Exchange от запуска MVP (Недели 1–6) до масштабируемой финтех-биржи РФ и ЕАЭС.</p>
+
+      <div class="tabs no-print">
+        <button type="button" class="tab-btn active" onclick="filterModules('all', this)" data-ru="Все 14 модулей" data-en="All 14 Modules">Все 14 модулей</button>
+        <button type="button" class="tab-btn" onclick="filterModules('p1', this)" data-ru="Фаза 1: MVP v1 (Нед. 1–6)" data-en="Phase 1: MVP v1 (Wks 1–6)">Фаза 1: MVP v1 (Нед. 1–6)</button>
+        <button type="button" class="tab-btn" onclick="filterModules('p2', this)" data-ru="Фаза 2: Масштаб & TMA (Мес. 2–4)" data-en="Phase 2: Scale & TMA (Mos 2–4)">Фаза 2: Масштаб & TMA (Мес. 2–4)</button>
+        <button type="button" class="tab-btn" onclick="filterModules('p3', this)" data-ru="Фаза 3: Финтех & ЕАЭС (Мес. 5–12)" data-en="Phase 3: Fintech & EAEU (Mos 5–12)">Фаза 3: Финтех & ЕАЭС (Мес. 5–12)</button>
+      </div>
+
+      <div class="module-grid" id="module-grid">
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-01</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="Номинальный Банковский Эскроу" data-en="Bank-Grade Nominee Escrow API">Номинальный Банковский Эскроу</h3>
+          <p class="mod-desc" data-ru="Интеграция API Точка Банка / Т-Банк Бизнес: резервирование оплаты юрлиц/ИП, авто-списание комиссии площадки (1.2–3.5%), арбитраж и выплата продавцу по акту приёмки." data-en="Direct API integration with licensed Russian business banks: automated B2B escrow locking, instant fee split (1.2–3.5%), dispute arbitration, and payout on delivery acceptance.">Интеграция API Точка Банка / Т-Банк Бизнес: резервирование оплаты юрлиц/ИП, авто-списание комиссии площадки (1.2–3.5%), арбитраж и выплата продавцу по акту приёмки.</p>
+          <div class="mod-stack">Tochka / T-Bank Escrow API · Webhooks · Ledger</div>
+        </div>
+
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-02</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="Авто-KYC и открытый скоринг продавцов" data-en="Automated KYC & Open Seller Scoring">Авто-KYC и открытый скоринг продавцов</h3>
+          <p class="mod-desc" data-ru="Автопроверка ИНН/ОГРН (DaData + Контур.Фокус), проверка арбитражей и ФССП, публичный профиль доверия (кол-во сделок, SLA отгрузки в часах, % споров)." data-en="Automated Tax ID verification (DaData / Kontur.Focus), litigation check, and transparent trust badges showing deals closed, dispatch SLA, and dispute rate.">Автопроверка ИНН/ОГРН (DaData + Контур.Фокус), проверка арбитражей и ФССП, публичный профиль доверия (кол-во сделок, SLA отгрузки в часах, % споров).</p>
+          <div class="mod-stack">DaData · Kontur.Focus · RBAC · Audit Log</div>
+        </div>
+
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-03</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="Движок живых аукционов (Realtime)" data-en="Real-Time Timed Auction Engine">Движок живых аукционов (Realtime)</h3>
+          <p class="mod-desc" data-ru="Торги 24–72 ч на WebSockets, авто-ставки (Proxy Bidding), анти-снайпинг (+3 мин к таймеру при ставке в последнюю минуту), резервная цена и история торгов." data-en="24–72h WebSocket auctions with auto-proxy bidding, anti-sniping extensions, seller reserve pricing, and verified bid ledger.">Торги 24–72 ч на WebSockets, авто-ставки (Proxy Bidding), анти-снайпинг (+3 мин к таймеру при ставке в последнюю минуту), резервная цена и история торгов.</p>
+          <div class="mod-stack">WebSockets · PostgreSQL Locks · Redis</div>
+        </div>
+
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-04</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="AI-парсер манифестов и грейдинг" data-en="AI Manifest Parser & Grading">AI-парсер манифестов и грейдинг</h3>
+          <p class="mod-desc" data-ru="Продавец загружает любой «грязный» Excel/PDF из 1С или WB — AI за 10 сек нормализует SKU, бренды, РРЦ, грейд (A/B/C/MIX) и строит интерактивную таблицу с экспортом CSV." data-en="Sellers drop any raw Excel/PDF stock list — AI normalizes SKUs, brands, RRP, and Condition Grades (A/B/C/MIX) in 10 seconds into an interactive searchable table.">Продавец загружает любой «грязный» Excel/PDF из 1С или WB — AI за 10 сек нормализует SKU, бренды, РРЦ, грейд (A/B/C/MIX) и строит интерактивную таблицу с экспортом CSV.</p>
+          <div class="mod-stack">LLM Structured Extraction · SheetJS · CSV</div>
+        </div>
+
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-05</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="Умное дробление лотов (Partial Split)" data-en="Partial-Lot Split & Counter-Offers">Умное дробление лотов (Partial Split)</h3>
+          <p class="mod-desc" data-ru="Покупка от 15–25% крупной партии с авто-пересчётом паллет, веса, логистики и остатка лота; защищённый чат комнаты сделки с привязкой к Эскроу." data-en="Buyers split large pallets starting at 15–25% with automated unit/weight/freight recalculation plus escrow-bound counter-offer negotiation.">Покупка от 15–25% крупной партии с авто-пересчётом паллет, веса, логистики и остатка лота; защищённый чат комнаты сделки с привязкой к Эскроу.</p>
+          <div class="mod-stack">Inventory Locking · Deal Room Chat</div>
+        </div>
+
+        <div class="mod-card" data-phase="p1">
+          <div class="mod-head"><span class="mod-num">MOD-06</span><span class="tag tag-blue" style="margin:0;">Phase 1</span></div>
+          <h3 class="mod-title" data-ru="AI-движок маржи и обратные RFQ" data-en="AI Resale Margin Engine & Open RFQs">AI-движок маржи и обратные RFQ</h3>
+          <p class="mod-desc" data-ru="Расчёт чистой прибыли перепродажи на WB, Ozon, Авито и экспорте СНГ с учётом комиссий и налогов + бесплатная биржа заявок покупателей с авто-матчингом продавцов." data-en="Live net resale profit simulator for WB, Ozon, Avito & CIS export plus unpaywalled reverse procurement RFQ board with smart seller matching.">Расчёт чистой прибыли перепродажи на WB, Ozon, Авито и экспорте СНГ с учётом комиссий и налогов + бесплатная биржа заявок покупателей с авто-матчингом продавцов.</p>
+          <div class="mod-stack">MP Fee Models · Alert Matching Engine</div>
+        </div>
+
+        <div class="mod-card" data-phase="p2">
+          <div class="mod-head"><span class="mod-num">MOD-07</span><span class="tag tag-green" style="margin:0;">Phase 2</span></div>
+          <h3 class="mod-title" data-ru="Telegram Mini App + Умные алерты" data-en="Telegram Mini App & Deal Alerts">Telegram Mini App + Умные алерты</h3>
+          <p class="mod-desc" data-ru="Полноценный каталог, ставки на аукционах и бронирование Эскроу прямо внутри Telegram + мгновенные пуши по подписке на категории, дисконт >70% и города." data-en="Full catalog, auction bidding, and escrow booking directly inside Telegram Mini App with instant push notifications for matching categories and deep discounts.">Полноценный каталог, ставки на аукционах и бронирование Эскроу прямо внутри Telegram + мгновенные пуши по подписке на категории, дисконт >70% и города.</p>
+          <div class="mod-stack">Telegram Bot API · TMA SDK · Push Segments</div>
+        </div>
+
+        <div class="mod-card" data-phase="p2">
+          <div class="mod-head"><span class="mod-num">MOD-08</span><span class="tag tag-green" style="margin:0;">Phase 2</span></div>
+          <h3 class="mod-title" data-ru="Агрегатор паллетной логистики" data-en="Embedded Pallet Freight Aggregator">Агрегатор паллетной логистики</h3>
+          <p class="mod-desc" data-ru="Прямые API Деловых Линий, ПЭК и СДЭК Карго + сборные маршруты ClearLot Express: корпоративные скидки -15–20% для байеров и партнёрский ребейт для платформы." data-en="Direct freight booking via Delovye Linii, PEC & CDEK Cargo APIs with 15–20% negotiated wholesale discounts for buyers and built-in platform rebate margin.">Прямые API Деловых Линий, ПЭК и СДЭК Карго + сборные маршруты ClearLot Express: корпоративные скидки -15–20% для байеров и партнёрский ребейт для платформы.</p>
+          <div class="mod-stack">Dellin / PEC / CDEK API · Waybill Gen</div>
+        </div>
+
+        <div class="mod-card" data-phase="p2">
+          <div class="mod-head"><span class="mod-num">MOD-09</span><span class="tag tag-green" style="margin:0;">Phase 2</span></div>
+          <h3 class="mod-title" data-ru="Мобильный модуль видео-инспекции" data-en="Warehouse Video Inspection App">Мобильный модуль видео-инспекции</h3>
+          <p class="mod-desc" data-ru="Гиг-приложение для выездных инспекторов в 15 городах: пошаговый чек-лист пломб, пересчёт коробов, видео включения техники с гео-меткой и таймштампом в карточку лота." data-en="Mobile inspector workflow across 15 hub cities: seal verification, carton count, functional test video with geo/time watermark embedded in the Deal Room.">Гиг-приложение для выездных инспекторов в 15 городах: пошаговый чек-лист пломб, пересчёт коробов, видео включения техники с гео-меткой и таймштампом в карточку лота.</p>
+          <div class="mod-stack">PWA Inspector · S3 Video · Geo-Timestamp</div>
+        </div>
+
+        <div class="mod-card" data-phase="p2">
+          <div class="mod-head"><span class="mod-num">MOD-10</span><span class="tag tag-green" style="margin:0;">Phase 2</span></div>
+          <h3 class="mod-title" data-ru="Авто-ЭДО, УПД и «Честный знак»" data-en="EDI Automation & Chestny Znak">Авто-ЭДО, УПД и «Честный знак»</h3>
+          <p class="mod-desc" data-ru="Автогенерация договоров купли-продажи, УПД (с НДС и без НДС), актов приёмки и бесшовная передача кодов маркировки КИЗ через Диадок / СБИС." data-en="One-click commercial contracts, VAT invoices, acceptance acts, and seamless Track & Trace code transfers via Diadoc / SBIS EDI.">Автогенерация договоров купли-продажи, УПД (с НДС и без НДС), актов приёмки и бесшовная передача кодов маркировки КИЗ через Диадок / СБИС.</p>
+          <div class="mod-stack">Diadoc / SBIS API · CRPT Marking Validation</div>
+        </div>
+
+        <div class="mod-card" data-phase="p2">
+          <div class="mod-head"><span class="mod-num">MOD-11</span><span class="tag tag-green" style="margin:0;">Phase 2</span></div>
+          <h3 class="mod-title" data-ru="Коннекторы 1С, МойСклад, WB и Ozon" data-en="ERP & Marketplace Auto-Sync Connectors">Коннекторы 1С, МойСклад, WB и Ozon</h3>
+          <p class="mod-desc" data-ru="Автоматическое выявление «зависших» товаров с платным хранением >90 дней и публикация лота на ликвидацию в 1 клик прямо из кабинета селлера или 1С." data-en="Automated detection of slow-moving SKUs incurring storage penalties (>90 days) with 1-click liquidation listing directly from 1C, MoySklad, WB & Ozon.">Автоматическое выявление «зависших» товаров с платным хранением >90 дней и публикация лота на ликвидацию в 1 клик прямо из кабинета селлера или 1С.</p>
+          <div class="mod-stack">WB/Ozon Seller API · MoySklad · 1C OData</div>
+        </div>
+
+        <div class="mod-card" data-phase="p3">
+          <div class="mod-head"><span class="mod-num">MOD-12</span><span class="tag tag-amber" style="margin:0;">Phase 3</span></div>
+          <h3 class="mod-title" data-ru="B2B-факторинг и отсрочка Net-30" data-en="Embedded B2B Factoring (Net-30)">B2B-факторинг и отсрочка Net-30</h3>
+          <p class="mod-desc" data-ru="Верифицированные байеры покупают лоты с отсрочкой 30 дней под перепродажу на маркетплейсах, продавец получает деньги сразу, ClearLot зарабатывает 1.8–2.5% спреда." data-en="Qualified buyers finance wholesale lots on Net-30 terms while sellers settle immediately; ClearLot earns a 1.8–2.5% origination & scoring spread.">Верифицированные байеры покупают лоты с отсрочкой 30 дней под перепродажу на маркетплейсах, продавец получает деньги сразу, ClearLot зарабатывает 1.8–2.5% спреда.</p>
+          <div class="mod-stack">Factoring Bank API · Trade Credit Scoring</div>
+        </div>
+
+        <div class="mod-card" data-phase="p3">
+          <div class="mod-head"><span class="mod-num">MOD-13</span><span class="tag tag-amber" style="margin:0;">Phase 3</span></div>
+          <h3 class="mod-title" data-ru="Пул Экспресс-выкупа за 48 ч + ЕАЭС" data-en="48h Liquidity Pool & EAEU Cross-Border">Пул Экспресс-выкупа за 48 ч + ЕАЭС</h3>
+          <p class="mod-desc" data-ru="Автоматический скоринг срочных партий под выкуп за счёт оборотного пула инвесторов (маржа 12–20%) + экспортные расчёты и таможенная логистика в Казахстан, Беларусь и Узбекистан." data-en="Algorithmic underwriting of deep-discount batches for our 48h investor liquidity pool (12–20% flip margin) + EAEU cross-border settlements (KZ, BY, UZ).">Автоматический скоринг срочных партий под выкуп за счёт оборотного пула инвесторов (маржа 12–20%) + экспортные расчёты и таможенная логистика в Казахстан, Беларусь и Узбекистан.</p>
+          <div class="mod-stack">Underwriting Engine · Multi-Currency · EAEU</div>
+        </div>
+
+        <div class="mod-card" data-phase="p3">
+          <div class="mod-head"><span class="mod-num">MOD-14</span><span class="tag tag-amber" style="margin:0;">Phase 3</span></div>
+          <h3 class="mod-title" data-ru="Антифрод-консоль и Price Data API" data-en="Anti-Fraud Risk Console & Price API">Антифрод-консоль и Price Data API</h3>
+          <p class="mod-desc" data-ru="Защита от увода сделок в обход (маскировка контактов в чате, скоринг аномалий) + коммерческий Data API индекса ликвидационных цен для банков, страховых и лизинга." data-en="Anti-disintermediation chat filters, anomaly detection, and commercial Liquidation Price Index API sold to banks, insurers, and leasing fleets.">Защита от увода сделок в обход (маскировка контактов в чате, скоринг аномалий) + коммерческий Data API индекса ликвидационных цен для банков, страховых и лизинга.</p>
+          <div class="mod-stack">NLP Contact Masking · BI Warehouse · REST API</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDRAISING ACTION PLAN -->
+  <section class="section white" id="fundraising">
+    <div class="container">
+      <h2 class="section-title" data-ru="План действий по привлечению инвестиций" data-en="Fundraising & Capitalization Action Plan">План действий по привлечению инвестиций</h2>
+      <p class="section-sub" data-ru="Мы разделяем венчурный капитал на развитие IT-платформы и защищённый оборотный капитал товарного пула. Инвесторы могут выбрать формат с нужным профилем риска и окупаемости." data-en="We cleanly separate equity capital for platform growth from asset-backed working capital for the 48h Instant Buyout Pool — giving investors clear risk/return options.">Мы разделяем венчурный капитал на развитие IT-платформы и защищённый оборотный капитал товарного пула. Инвесторы могут выбрать формат с нужным профилем риска и окупаемости.</p>
+
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="card highlight">
+          <span class="tag tag-blue" data-ru="Приоритет #1 · Запуск за 6 недель" data-en="Priority #1 · 6-Week Launch">Приоритет #1 · Запуск за 6 недель</span>
+          <h3 data-ru="Раунд Pre-Seed (MVP + Первые 100 сделок)" data-en="Pre-Seed Round (MVP + First 100 Deals)">Раунд Pre-Seed (MVP + Первые 100 сделок)</h3>
+          <div class="mono" style="font-size:28px;font-weight:700;color:var(--cobalt);margin:6px 0;">4.5 – 6.0 млн ₽</div>
+          <p style="font-size:13.5px;color:var(--slate);margin:0 0 10px;" data-ru="За 15–20% доли в проектной компании (оценка Pre-Money 24–30 млн ₽) или конвертируемый займ с кэш-флоу защитой." data-en="For 15–20% equity (24–30M ₽ Pre-Money valuation) or convertible note with revenue-share downside protection.">За 15–20% доли в проектной компании (оценка Pre-Money 24–30 млн ₽) или конвертируемый займ с кэш-флоу защитой.</p>
+          <ul class="list-clean">
+            <li data-ru="42% — Боевой MVP: Эскроу API, WebSockets, AI-парсер, TMA" data-en="42% — Production MVP: Escrow API, WebSockets, AI parser, TMA">42% — Боевой MVP: Эскроу API, WebSockets, AI-парсер, TMA</li>
+            <li data-ru="33% — B2B-маркетинг, аутрич фулфилментов, первые 2 500 байеров" data-en="33% — B2B GTM, 3PL outreach, first 2,500 verified buyers">33% — B2B-маркетинг, аутрич фулфилментов, первые 2 500 байеров</li>
+            <li data-ru="15% — Операционный брокер сделок + сеть видео-инспекторов" data-en="15% — Deal desk operations + warehouse inspection network">15% — Операционный брокер сделок + сеть видео-инспекторов</li>
+            <li data-ru="10% — Юридическая обвязка Эскроу/ЭДО и резерв 6 мес." data-en="10% — Legal escrow/EDI framework & 6-month buffer">10% — Юридическая обвязка Эскроу/ЭДО и резерв 6 мес.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green" data-ru="Высокая доходность с обеспечением" data-en="Asset-Backed Yield Vehicle">Высокая доходность с обеспечением</span>
+          <h3 data-ru="Оборотный Пул «Экспресс-Выкуп 48ч»" data-en="48h Instant Buyout Liquidity Pool">Оборотный Пул «Экспресс-Выкуп 48ч»</h3>
+          <div class="mono" style="font-size:28px;font-weight:700;color:var(--emerald);margin:6px 0;">10 – 30 млн ₽</div>
+          <p style="font-size:13.5px;color:var(--slate);margin:0 0 10px;" data-ru="Целевая доходность инвестора 36–48% годовых (3–4% в мес.). Деньги всегда обеспечены ликвидным товаром со скидкой 75–85% от РРЦ." data-en="Target investor yield 36–48% APY. Capital is backed at all times by high-demand retail goods acquired at 75–85% off RRP.">Целевая доходность инвестора 36–48% годовых (3–4% в мес.). Деньги всегда обеспечены ликвидным товаром со скидкой 75–85% от РРЦ.</p>
+          <ul class="list-clean">
+            <li data-ru="Средний цикл оборота партии: 14–21 день (дробление на аукционе)" data-en="Average batch flip cycle: 14–21 days via auction & partial splits">Средний цикл оборота партии: 14–21 день (дробление на аукционе)</li>
+            <li data-ru="Валовая маржа цикла: 15–22% (делится 60% Инвестору / 40% ClearLot)" data-en="Gross cycle margin: 15–22% (split 60% LP Investor / 40% ClearLot)">Валовая маржа цикла: 15–22% (делится 60% Инвестору / 40% ClearLot)</li>
+            <li data-ru="Входной чек в пул от 1 млн ₽ через прозрачный договор SPV" data-en="Minimum LP ticket from 1M ₽ via transparent SPV agreement">Входной чек в пул от 1 млн ₽ через прозрачный договор SPV</li>
+            <li data-ru="Ежемесячный отчёт по каждому SKU и вывод прибыли" data-en="Monthly SKU-level audit report & flexible profit distributions">Ежемесячный отчёт по каждому SKU и вывод прибыли</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-amber" data-ru="Неразмывающий капитал + Стратеги" data-en="Non-Dilutive Grants + Strategics">Неразмывающий капитал + Стратеги</span>
+          <h3 data-ru="Раунд Seed + Гранты (Месяцы 7–12)" data-en="Seed Round + Grants (Months 7–12)">Раунд Seed + Гранты (Месяцы 7–12)</h3>
+          <div class="mono" style="font-size:28px;font-weight:700;color:var(--navy);margin:6px 0;">15 – 25 млн ₽</div>
+          <p style="font-size:13.5px;color:var(--slate);margin:0 0 10px;" data-ru="Привлекается после подтверждения GMV >30M ₽/мес по оценке 150–200 млн ₽ + грант ФСИ «Старт-1» (4–5 млн ₽) без потери доли." data-en="Raised post-traction (>30M ₽/mo GMV) at 150–200M ₽ valuation, supplemented by non-dilutive R&D / Skolkovo grants (4–5M ₽).">Привлекается после подтверждения GMV >30M ₽/мес по оценке 150–200 млн ₽ + грант ФСИ «Старт-1» (4–5 млн ₽) без потери доли.</p>
+          <ul class="list-clean">
+            <li data-ru="Статус резидента Сколково (0% налог на прибыль, 14% страховые)" data-en="Skolkovo resident tax status (0% profit tax, reduced payroll)">Статус резидента Сколково (0% налог на прибыль, 14% страховые)</li>
+            <li data-ru="Запуск факторинга Net-30 и хабов в Казахстане и Беларуси" data-en="Launch Net-30 factoring & EAEU hubs in Kazakhstan & Belarus">Запуск факторинга Net-30 и хабов в Казахстане и Беларуси</li>
+            <li data-ru="Подключение 50+ федеральных фулфилментов и лизинговых сетей" data-en="Onboard 50+ national fulfillment centers & leasing fleets">Подключение 50+ федеральных фулфилментов и лизинговых сетей</li>
+            <li data-ru="Выход на ARR 150+ млн ₽ и подготовку к стратегической сделке" data-en="Scale past 150M+ ₽ ARR toward strategic exit or Series A">Выход на ARR 150+ млн ₽ и подготовку к стратегической сделке</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 14px;font-size:18px;" data-ru="12-недельная дорожная карта закрытия инвестиций" data-en="12-Week Fundraising Closing Roadmap">12-недельная дорожная карта закрытия инвестиций</h3>
+      <div class="timeline">
+        <div class="step-card">
+          <div class="step-week" data-ru="НЕДЕЛИ 1–2 · Упаковка" data-en="WEEKS 1–2 · Data Room">НЕДЕЛИ 1–2 · Упаковка</div>
+          <strong style="display:block;margin-bottom:6px;" data-ru="Прототип + 5 LOI от складов" data-en="Live Demo + 5 Warehouse LOIs">Прототип + 5 LOI от складов</strong>
+          <p style="margin:0;font-size:13px;color:var(--slate);" data-ru="Запуск тестового сайта на GitHub Pages, подписание 5 писем о намерениях от ФФ/селлеров на загрузку стока на 30+ млн ₽." data-en="Publish interactive prototype + secure 5 signed LOIs from fulfillment hubs & sellers committing 30M+ ₽ in initial liquidation stock.">Запуск тестового сайта на GitHub Pages, подписание 5 писем о намерениях от ФФ/селлеров на загрузку стока на 30+ млн ₽.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-week" data-ru="НЕДЕЛИ 3–5 · Пилот" data-en="WEEKS 3–5 · Concierge Deals">НЕДЕЛИ 3–5 · Пилот</div>
+          <strong style="display:block;margin-bottom:6px;" data-ru="Первые 5–10 живых сделок" data-en="First 5–10 Live Deals">Первые 5–10 живых сделок</strong>
+          <p style="margin:0;font-size:13px;color:var(--slate);" data-ru="Ручное проведение первых сделок через Telegram + наш интерфейс, фиксация реального GMV 3–5 млн ₽ и первых отзывов." data-en="Close 5–10 concierge liquidation deals via Telegram + prototype, proving 3–5M ₽ real GMV and seller/buyer retention.">Ручное проведение первых сделок через Telegram + наш интерфейс, фиксация реального GMV 3–5 млн ₽ и первых отзывов.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-week" data-ru="НЕДЕЛИ 6–9 · Питч-спринт" data-en="WEEKS 6–9 · Investor Roadshow">НЕДЕЛИ 6–9 · Питч-спринт</div>
+          <strong style="display:block;margin-bottom:6px;" data-ru="40 целевых встреч" data-en="40 Targeted Investor Pitches">40 целевых встреч</strong>
+          <p style="margin:0;font-size:13px;color:var(--slate);" data-ru="Показы живого демо: 15 владельцам 3PL/опта, 15 ангелам e-com (AngelsDeck/Синдикат), 10 менеджерам фондов и грант ФСИ." data-en="Live demo roadshow: 15 3PL/wholesale owners, 15 e-commerce angels/syndicates, 10 micro-VCs + non-dilutive grant filing.">Показы живого демо: 15 владельцам 3PL/опта, 15 ангелам e-com (AngelsDeck/Синдикат), 10 менеджерам фондов и грант ФСИ.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-week" data-ru="НЕДЕЛИ 10–12 · Закрытие" data-en="WEEKS 10–12 · Closing">НЕДЕЛИ 10–12 · Закрытие</div>
+          <strong style="display:block;margin-bottom:6px;" data-ru="Term Sheet и старт спринта" data-en="Term Sheet & Production Sprint">Term Sheet и старт спринта</strong>
+          <p style="margin:0;font-size:13px;color:var(--slate);" data-ru="Оформление корпоративного договора (ООО/SPV), поступление 1-го транша, подключение Эскроу API и запуск рекламного маховика." data-en="Sign SHA/corporate agreement, wire Tranche 1, connect live Bank Escrow API, and ignite the 90-day growth engine.">Оформление корпоративного договора (ООО/SPV), поступление 1-го транша, подключение Эскроу API и запуск рекламного маховика.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE INVESTOR ROI SIMULATOR -->
+  <section class="section" id="simulator">
+    <div class="container">
+      <h2 class="section-title" data-ru="Интерактивный симулятор доходности инвестора" data-en="Interactive Investor Return & Valuation Simulator">Интерактивный симулятор доходности инвестора</h2>
+      <p class="section-sub" data-ru="Настройте параметры входа и сценарий роста ClearLot Exchange, чтобы увидеть прогноз оценки компании, стоимости доли и потенциального дивидендного потока." data-en="Adjust ticket size, equity stake, and growth scenario to model projected ARR, company valuation, stake value, multiple, and annual dividend cash flow.">Настройте параметры входа и сценарий роста ClearLot Exchange, чтобы увидеть прогноз оценки компании, стоимости доли и потенциального дивидендного потока.</p>
+
+      <div class="sim-box">
+        <div class="sim-grid">
+          <div>
+            <div class="field">
+              <label><span data-ru="Сумма инвестиций (чек):" data-en="Investment Ticket:">Сумма инвестиций (чек):</span> <span class="mono" style="color:#34D399;" id="out-invest">5.0 млн ₽</span></label>
+              <input type="range" id="in-invest" min="2" max="25" step="0.5" value="5" oninput="calcROI()" />
+            </div>
+            <div class="field">
+              <label><span data-ru="Доля инвестора в проекте:" data-en="Investor Equity Stake:">Доля инвестора в проекте:</span> <span class="mono" style="color:#93C5FD;" id="out-equity">18%</span></label>
+              <input type="range" id="in-equity" min="5" max="35" step="1" value="18" oninput="calcROI()" />
+            </div>
+            <div class="field">
+              <label><span data-ru="Сценарий масштабирования:" data-en="Growth Scenario:">Сценарий масштабирования:</span></label>
+              <div class="tabs" style="margin-bottom:0;">
+                <button type="button" class="tab-btn" id="sc-cons" onclick="setScenario('cons')" data-ru="Консервативный (0.65x)" data-en="Conservative (0.65x)">Консервативный (0.65x)</button>
+                <button type="button" class="tab-btn active" id="sc-base" onclick="setScenario('base')" data-ru="Базовый (1.0x)" data-en="Base Case (1.0x)">Базовый (1.0x)</button>
+                <button type="button" class="tab-btn" id="sc-aggr" onclick="setScenario('aggr')" data-ru="Агрессивный ЕАЭС (1.45x)" data-en="EAEU Scale (1.45x)">Агрессивный ЕАЭС (1.45x)</button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label><span data-ru="Мультипликатор оценки B2B-маркетплейса (к ARR):" data-en="B2B Marketplace Valuation Multiple (EV/ARR):">Мультипликатор оценки B2B-маркетплейса (к ARR):</span> <span class="mono" style="color:#FDE68A;" id="out-mult">4.5x</span></label>
+              <input type="range" id="in-mult" min="3" max="7" step="0.5" value="4.5" oninput="calcROI()" />
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-row"><span data-ru="Прогноз выручки (ARR) — Год 1" data-en="Projected Revenue (ARR) — Year 1">Прогноз выручки (ARR) — Год 1</span><strong id="res-arr1">47.4 млн ₽</strong></div>
+            <div class="sim-row"><span data-ru="Прогноз выручки (ARR) — Год 2" data-en="Projected Revenue (ARR) — Year 2">Прогноз выручки (ARR) — Год 2</span><strong id="res-arr2">150.0 млн ₽</strong></div>
+            <div class="sim-row"><span data-ru="Прогноз выручки (ARR) — Год 3" data-en="Projected Revenue (ARR) — Year 3">Прогноз выручки (ARR) — Год 3</span><strong id="res-arr3">379.0 млн ₽</strong></div>
+            <div class="sim-row"><span data-ru="Оценка компании на Год 2" data-en="Company Valuation at Year 2">Оценка компании на Год 2</span><strong id="res-val2">675 млн ₽</strong></div>
+            <div class="sim-row"><span data-ru="Стоимость доли инвестора (Год 2)" data-en="Investor Stake Value (Year 2)">Стоимость доли инвестора (Год 2)</span><strong id="res-stake2">121.5 млн ₽</strong></div>
+            <div class="sim-row"><span data-ru="Годовые дивиденды инвестора (Год 2, 40% EBITDA)" data-en="Annual Investor Dividends (Yr 2, 40% EBITDA)">Годовые дивиденды инвестора (Год 2, 40% EBITDA)</span><strong id="res-div2">5.8 млн ₽/год</strong></div>
+            <div class="sim-row big" style="border-bottom:none;padding-top:12px;">
+              <span data-ru="Мультипликатор капитала (Год 2 / Год 3)" data-en="Capital Multiple (Year 2 / Year 3)">Мультипликатор капитала (Год 2 / Год 3)</span>
+              <strong id="res-x">24.3x / 61.4x</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING & PROMOTION PLAN -->
+  <section class="section white" id="growth">
+    <div class="container">
+      <h2 class="section-title" data-ru="План маркетинга и продвижения (90 дней + 12 месяцев)" data-en="Marketing & Go-To-Market Growth Engine (90 Days + 12 Months)">План маркетинга и продвижения (90 дней + 12 месяцев)</h2>
+      <p class="section-sub" data-ru="На двустороннем B2B-рынке побеждает тот, кто первым замыкает ликвидное предложение (Supply). Мы не жжём бюджет в холодную контекстную рекламу — мы идём через точки концентрации складов и Telegram-сообщества байеров." data-en="In two-sided B2B liquidation, liquidity follows supply. Instead of burning capital on broad ads, we capture supply through fulfillment hubs & leasing fleets, and drive instant buyer liquidity via Telegram Mini App.">На двустороннем B2B-рынке побеждает тот, кто первым замыкает ликвидное предложение (Supply). Мы не жжём бюджет в холодную контекстную рекламу — мы идём через точки концентрации складов и Telegram-сообщества байеров.</p>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="tag tag-blue" data-ru="Сторона А · Привлечение Продавцов (Supply Engine)" data-en="Side A · Supply Acquisition Engine">Сторона А · Привлечение Продавцов (Supply Engine)</span>
+          <h3 data-ru="Где берём первые 250+ ликвидных лотов" data-en="How We Capture the First 250+ Liquid Lots">Где берём первые 250+ ликвидных лотов</h3>
+          <ul class="list-clean">
+            <li data-ru="Партнёрство с 20 фулфилмент-центрами (Подольск, Коледино, Химки, СПб, Казань): ФФ получает 0.5% с проданной партии за вывод «зависших» возвратов своих клиентов WB/Ozon." data-en="20 Fulfillment Hub Partnerships (Moscow, SPb, Kazan): 3PLs earn 0.5% referral fee for listing stalled WB/Ozon client return pallets.">Партнёрство с 20 фулфилмент-центрами (Подольск, Коледино, Химки, СПб, Казань): ФФ получает 0.5% с проданной партии за вывод «зависших» возвратов своих клиентов WB/Ozon.</li>
+            <li data-ru="Точечный B2B-аутрич по 1 200+ селлерам WB/Ozon (выручка 30–300 млн ₽/год) с офером «0 ₽ за размещение + бесплатный AI-разбор Excel за 2 минуты»." data-en="Targeted B2B outreach to 1,200+ mid/large WB & Ozon sellers with '$0 upfront + 2-minute concierge AI manifest onboarding'.">Точечный B2B-аутрич по 1 200+ селлерам WB/Ozon (выручка 30–300 млн ₽/год) с офером «0 ₽ за размещение + бесплатный AI-разбор Excel за 2 минуты».</li>
+            <li data-ru="Прямые контракты с лизинговыми компаниями, страховыми (годные остатки) и федеральными сервисными центрами." data-en="Direct liquidation contracts with leasing fleets, insurance salvage desks, and national service centers.">Прямые контракты с лизинговыми компаниями, страховыми (годные остатки) и федеральными сервисными центрами.</li>
+            <li data-ru="Конверсия недовольных продавцов DopDox и Авито-опт: «Первая сделка через Эскроу — 0% комиссии»." data-en="Switch campaign targeting frustrated DopDox & Avito sellers: 'First Escrow-protected deal at 0% fee'.">Конверсия недовольных продавцов DopDox и Авито-опт: «Первая сделка через Эскроу — 0% комиссии».</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green" data-ru="Сторона Б · Привлечение Байеров (Demand Engine)" data-en="Side B · Wholesale Buyer Demand Engine">Сторона Б · Привлечение Байеров (Demand Engine)</span>
+          <h3 data-ru="Как собираем 5 000+ активных оптовых байеров" data-en="How We Build 5,000+ Verified Wholesale Buyers">Как собираем 5 000+ активных оптовых байеров</h3>
+          <ul class="list-clean">
+            <li data-ru="Виральный Telegram-канал + Mini App «ClearLot Горячие Лоты»: каждый аукцион уходит пушем с расчётом ROI перепродажи (+80%…+140%)." data-en="Viral Telegram Channel + Mini App 'ClearLot Hot Lots': every auction pushes live ROI alerts (+80% to +140% resale margin).">Виральный Telegram-канал + Mini App «ClearLot Горячие Лоты»: каждый аукцион уходит пушем с расчётом ROI перепродажи (+80%…+140%).</li>
+            <li data-ru="Посевы в 45 профильных Telegram-каналах и чатах селлеров WB/Ozon, оптовиков Садовода/ТЯК, реселлеров Авито и региональных дискаунтеров." data-en="Sponsored placements across 45 high-intent Telegram wholesale, marketplace seller, and regional discount retail communities.">Посевы в 45 профильных Telegram-каналах и чатах селлеров WB/Ozon, оптовиков Садовода/ТЯК, реселлеров Авито и региональных дискаунтеров.</li>
+            <li data-ru="Programmatic SEO: 500+ посадочных страниц под высокочастотные B2B-запросы («купить возвраты Ozon паллетами Москва», «ликвидация техники оптом Казань»)." data-en="Programmatic SEO: 500+ high-intent B2B city × category landing pages ('buy Ozon return pallets Moscow', 'liquidation appliances Kazan').">Programmatic SEO: 500+ посадочных страниц под высокочастотные B2B-запросы («купить возвраты Ozon паллетами Москва», «ликвидация техники оптом Казань»).</li>
+            <li data-ru="Кросс-бордер ЕАЭС: таргетированный выход на оптовых импортёров Казахстана (Алматы/Астана) и Беларуси (Минск) через мультивалютную витрину." data-en="EAEU Cross-Border Expansion: targeted acquisition of wholesale importers in Almaty, Astana & Minsk using multi-currency freight tools.">Кросс-бордер ЕАЭС: таргетированный выход на оптовых импортёров Казахстана (Алматы/Астана) и Беларуси (Минск) через мультивалютную витрину.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Канал продвижения" data-en="Growth Channel">Канал продвижения</th>
+              <th data-ru="Роль" data-en="Side">Роль</th>
+              <th data-ru="Бюджет (90 дней)" data-en="90-Day Budget">Бюджет (90 дней)</th>
+              <th data-ru="Цель (Лиды / Регистрации)" data-en="Target KPI">Цель (Лиды / Регистрации)</th>
+              <th class="col-accent" data-ru="Ожидаемый CAC" data-en="Target CAC">Ожидаемый CAC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-ru="Партнёрство с 20 ФФ-складами (RevShare 0.5%)" data-en="20 Fulfillment Hub Partnerships (0.5% RevShare)">Партнёрство с 20 ФФ-складами (RevShare 0.5%)</strong></td>
+              <td>Supply</td>
+              <td class="mono">150 000 ₽</td>
+              <td data-ru="120+ лотов / 60+ млн ₽ товарной массы" data-en="120+ lots / 60M+ ₽ stock value">120+ лотов / 60+ млн ₽ товарной массы</td>
+              <td class="mono">~1 250 ₽ / лот</td>
+            </tr>
+            <tr>
+              <td><strong data-ru="Telegram Ads + Посевы в 45 оптовых каналах" data-en="Telegram Ads + 45 Wholesale Channels">Telegram Ads + Посевы в 45 оптовых каналах</strong></td>
+              <td>Demand + Supply</td>
+              <td class="mono">550 000 ₽</td>
+              <td data-ru="3 200+ подписчиков TMA / 450 KYC-байеров" data-en="3,200+ TMA users / 450 KYC buyers">3 200+ подписчиков TMA / 450 KYC-байеров</td>
+              <td class="mono">~1 220 ₽ / байер</td>
+            </tr>
+            <tr>
+              <td><strong data-ru="Прямой B2B-аутрич (селлеры, дистрибьюторы, лизинг)" data-en="Direct B2B Outbound (Sellers, Leasing, Chains)">Прямой B2B-аутрич (селлеры, дистрибьюторы, лизинг)</strong></td>
+              <td>Supply (Enterprise)</td>
+              <td class="mono">320 000 ₽</td>
+              <td data-ru="1 200 контактов → 90 активных продавцов" data-en="1,200 contacts → 90 active sellers">1 200 контактов → 90 активных продавцов</td>
+              <td class="mono">~3 550 ₽ / продавец</td>
+            </tr>
+            <tr>
+              <td><strong data-ru="Яндекс Директ (горячий B2B-спрос) + Programmatic SEO" data-en="Yandex Direct (High-Intent B2B) + Programmatic SEO">Яндекс Директ (горячий B2B-спрос) + Programmatic SEO</strong></td>
+              <td>Demand + Supply</td>
+              <td class="mono">420 000 ₽</td>
+              <td data-ru="500 SEO-страниц, 600+ заявок на оценку/выкуп" data-en="500 SEO pages, 600+ valuation & buyout leads">500 SEO-страниц, 600+ заявок на оценку/выкуп</td>
+              <td class="mono">~700 ₽ / лид</td>
+            </tr>
+            <tr>
+              <td><strong data-ru="Кейс-маркетинг (VC.ru, YouTube/Reels разборы паллет)" data-en="Content & Case Marketing (VC.ru, Pallet Unboxings)">Кейс-маркетинг (VC.ru, YouTube/Reels разборы паллет)</strong></td>
+              <td>Trust & Viral</td>
+              <td class="mono">180 000 ₽</td>
+              <td data-ru="15 видео-разборов лотов, 150k+ охватов" data-en="15 live pallet profit breakdowns, 150k+ views">15 видео-разборов лотов, 150k+ охватов</td>
+              <td class="mono">Органика / PR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LOI BUILDER -->
+  <section class="section" id="loi">
+    <div class="container">
+      <h2 class="section-title" data-ru="Конструктор Протокола Намерений (Partner / Investor LOI)" data-en="Interactive Partner & Investor Term Sheet / LOI Builder">Конструктор Протокола Намерений (Partner / Investor LOI)</h2>
+      <p class="section-sub" data-ru="Сформируйте черновик намерений для согласования сделки с командой Global Team Partners: распечатайте в PDF или отправьте резюме в Telegram." data-en="Generate a clean draft Letter of Intent for aligning with Global Team Partners — export to PDF or copy a concise Telegram summary in 1 click.">Сформируйте черновик намерений для согласования сделки с командой Global Team Partners: распечатайте в PDF или отправьте резюме в Telegram.</p>
+
+      <div class="grid-2">
+        <div class="card no-print">
+          <div class="field">
+            <label data-ru="Формат вашего участия" data-en="Participation Format">Формат вашего участия</label>
+            <select id="loi-role" class="form-select" onchange="updateLOI()">
+              <option value="preseed" data-ru="Венчурный инвестор — Раунд Pre-Seed (доля в компании)" data-en="Pre-Seed Equity Investor (Platform Ownership)">Венчурный инвестор — Раунд Pre-Seed (доля в компании)</option>
+              <option value="pool" data-ru="Инвестор товарного пула «Экспресс-выкуп 48ч» (36–48% годовых)" data-en="48h Liquidity Pool LP Investor (36–48% Target APY)">Инвестор товарного пула «Экспресс-выкуп 48ч» (36–48% годовых)</option>
+              <option value="partner" data-ru="Стратегический партнёр (Фулфилмент / Склад / База байеров)" data-en="Strategic Anchor Partner (3PL / Warehouse / Buyer Network)">Стратегический партнёр (Фулфилмент / Склад / База байеров)</option>
+              <option value="whitelabel" data-ru="Заказ запуска площадки / White-Label лицензия" data-en="Turnkey Launch / White-Label Platform License">Заказ запуска площадки / White-Label лицензия</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-ru="Имя / Контактное лицо" data-en="Full Name">Имя / Контактное лицо</label>
+            <input id="loi-name" type="text" class="form-input" placeholder="Александр Волков" oninput="updateLOI()" />
+          </div>
+          <div class="field">
+            <label data-ru="Компания / Фонд / Склад" data-en="Company / Fund / Warehouse">Компания / Фонд / Склад</label>
+            <input id="loi-company" type="text" class="form-input" placeholder="ООО «КапиталЛогистик»" oninput="updateLOI()" />
+          </div>
+          <div class="field">
+            <label data-ru="Предварительный объём инвестиций или ресурса" data-en="Indicative Ticket or Strategic Asset">Предварительный объём инвестиций или ресурса</label>
+            <input id="loi-amount" type="text" class="form-input mono" value="5 000 000 ₽" oninput="updateLOI()" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn btn-primary" onclick="window.print()" data-ru="Сохранить в PDF / Печать" data-en="Print / Save as PDF">Сохранить в PDF / Печать</button>
+            <button type="button" class="btn btn-emerald" onclick="copyLOI()" id="copy-btn" data-ru="Скопировать для Telegram" data-en="Copy Summary for Telegram">Скопировать для Telegram</button>
+          </div>
+        </div>
+
+        <div class="loi-preview" id="loi-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">ClearLot Exchange × Global Team Partners</strong> — <span data-ru="Инвестиционный и партнёрский хаб (2026)" data-en="Investor & Partner Master Hub (2026)">Инвестиционный и партнёрский хаб (2026)</span>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./index.html" style="color:#6EE7B7;text-decoration:none;font-weight:700;" data-ru="Рабочий прототип ClearLot" data-en="Live ClearLot Prototype">Рабочий прототип ClearLot</a>
+        <a href="https://github.com/GlobalTeamPartners/clearlot-exchange" target="_blank" rel="noopener" style="color:#CBD5E1;text-decoration:none;">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'ru';
+    let currentScenario = 'base';
+    const SCENARIOS = {
+      cons: { mult: 0.65 },
+      base: { mult: 1.0 },
+      aggr: { mult: 1.45 }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-ru]').forEach((el) => {
+        const txt = el.getAttribute('data-' + lang);
+        if (txt !== null) el.textContent = txt;
+      });
+      calcROI();
+      updateLOI();
+    }
+
+    function filterModules(phase, btn) {
+      document.querySelectorAll('#modules .tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#module-grid .mod-card').forEach((card) => {
+        const p = card.getAttribute('data-phase');
+        card.classList.toggle('hidden', phase !== 'all' && p !== phase);
+      });
+    }
+
+    function setScenario(sc) {
+      currentScenario = sc;
+      ['cons', 'base', 'aggr'].forEach((k) => {
+        document.getElementById('sc-' + k).classList.toggle('active', k === sc);
+      });
+      calcROI();
+    }
+
+    function fmtMln(val) {
+      return currentLang === 'ru'
+        ? val.toFixed(1) + ' млн ₽'
+        : val.toFixed(1) + 'M ₽';
+    }
+
+    function calcROI() {
+      const inv = parseFloat(document.getElementById('in-invest').value);
+      const eq = parseFloat(document.getElementById('in-equity').value);
+      const mult = parseFloat(document.getElementById('in-mult').value);
+      const scFactor = SCENARIOS[currentScenario].mult;
+
+      const arr1 = 47.4 * scFactor;
+      const arr2 = 150.0 * scFactor;
+      const arr3 = 379.0 * scFactor;
+      const ebitda2 = arr2 * 0.53; // ~53% EBITDA margin at scale
+      const val2 = arr2 * mult;
+      const val3 = arr3 * mult;
+      const stake2 = val2 * (eq / 100);
+      const stake3 = val3 * (eq / 100);
+      const div2 = ebitda2 * 0.40 * (eq / 100);
+      const x2 = stake2 / inv;
+      const x3 = stake3 / inv;
+
+      document.getElementById('out-invest').textContent = fmtMln(inv);
+      document.getElementById('out-equity').textContent = eq + '%';
+      document.getElementById('out-mult').textContent = mult.toFixed(1) + 'x';
+      document.getElementById('res-arr1').textContent = fmtMln(arr1);
+      document.getElementById('res-arr2').textContent = fmtMln(arr2);
+      document.getElementById('res-arr3').textContent = fmtMln(arr3);
+      document.getElementById('res-val2').textContent = Math.round(val2) + (currentLang === 'ru' ? ' млн ₽' : 'M ₽');
+      document.getElementById('res-stake2').textContent = fmtMln(stake2);
+      document.getElementById('res-div2').textContent = fmtMln(div2) + (currentLang === 'ru' ? '/год' : '/yr');
+      document.getElementById('res-x').textContent = x2.toFixed(1) + 'x / ' + x3.toFixed(1) + 'x';
+    }
+
+    function updateLOI() {
+      const roleEl = document.getElementById('loi-role');
+      const roleTxt = roleEl.options[roleEl.selectedIndex].getAttribute('data-' + currentLang);
+      const name = document.getElementById('loi-name').value.trim() || (currentLang === 'ru' ? '[Имя и Фамилия]' : '[Full Name]');
+      const company = document.getElementById('loi-company').value.trim() || (currentLang === 'ru' ? '[Компания / Фонд]' : '[Company / Fund]');
+      const amount = document.getElementById('loi-amount').value.trim() || '5 000 000 ₽';
+      const today = new Date().toISOString().slice(0, 10);
+
+      const html = currentLang === 'ru'
+        ? `<div class="mono" style="font-size:12px;color:var(--cobalt);margin-bottom:8px;">ПРОТОКОЛ НАМЕРЕНИЙ (NON-BINDING LOI) · ${today}</div>
+           <h3 style="margin:0 0 10px;">Проект: B2B-биржа ликвидации остатков ClearLot Exchange</h3>
+           <p style="margin:0 0 10px;"><strong>Сторона 1 (Инициатор / Технологический партнёр):</strong> Global Team Partners.<br/>
+           <strong>Сторона 2 (Партнёр / Инвестор):</strong> ${name}, ${company}.</p>
+           <p style="margin:0 0 10px;"><strong>Выбранный формат участия:</strong> ${roleTxt}.<br/>
+           <strong>Ориентировочный объём участия / ресурса:</strong> <span class="mono">${amount}</span>.</p>
+           <p style="margin:0 0 10px;"><strong>Следующие шаги (7 дней):</strong><br/>
+           1. Совместный аудит рабочего прототипа ClearLot и финансовой модели.<br/>
+           2. Фиксация дорожной карты MVP (6 недель), KPI и структуры распределения долей / доходности.<br/>
+           3. Подписание обязывающего соглашения (SHA / Договор пула) и запуск 1-го спринта.</p>
+           <div style="font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;">Документ носит предварительный характер и служит основой для переговоров.</div>`
+        : `<div class="mono" style="font-size:12px;color:var(--cobalt);margin-bottom:8px;">NON-BINDING LETTER OF INTENT (LOI) · ${today}</div>
+           <h3 style="margin:0 0 10px;">Project: ClearLot Exchange — Next-Gen B2B Liquidation Platform</h3>
+           <p style="margin:0 0 10px;"><strong>Party 1 (Venture Tech Studio):</strong> Global Team Partners.<br/>
+           <strong>Party 2 (Investor / Partner):</strong> ${name}, ${company}.</p>
+           <p style="margin:0 0 10px;"><strong>Proposed Participation Track:</strong> ${roleTxt}.<br/>
+           <strong>Indicative Commitment / Asset:</strong> <span class="mono">${amount}</span>.</p>
+           <p style="margin:0 0 10px;"><strong>Next Steps (7 Days):</strong><br/>
+           1. Joint walkthrough of the live ClearLot prototype and 3-year financial model.<br/>
+           2. Confirm 6-week MVP milestones, governance, and equity / revenue-share terms.<br/>
+           3. Execute binding investment/partnership agreement and kick off Sprint 1.</p>
+           <div style="font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;">This draft is non-binding and intended to align commercial terms prior to legal closing.</div>`;
+
+      document.getElementById('loi-output').innerHTML = html;
+    }
+
+    function copyLOI() {
+      const txt = document.getElementById('loi-output').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const old = btn.textContent;
+        btn.textContent = currentLang === 'ru' ? 'Скопировано!' : 'Copied!';
+        setTimeout(() => { btn.textContent = old; }, 2000);
+      });
+    }
+
+    calcROI();
+    updateLOI();
+  </script>
+</body>
+</html>
